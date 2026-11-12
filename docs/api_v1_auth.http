@@ -1,0 +1,64 @@
+### PWA Store API v1 - Auth Endpoints
+@baseUrl = http://localhost:8000/api/v1
+@contentType = application/json
+@accept = application/json
+@acceptLanguage = ar
+
+### 1. Register as User
+POST {{baseUrl}}/auth/register
+Content-Type: {{contentType}}
+Accept: {{accept}}
+Accept-Language: {{acceptLanguage}}
+
+{
+    "first_name": "سعد",
+    "last_name": "الغامدي",
+    "username": "saad_user",
+    "email": "saad@example.com",
+    "password": "Password123!",
+    "password_confirmation": "Password123!",
+    "phone": "+966501112233",
+    "role": "user"
+}
+
+### 2. Register as Developer
+POST {{baseUrl}}/auth/register
+Content-Type: {{contentType}}
+Accept: {{accept}}
+Accept-Language: {{acceptLanguage}}
+
+{
+    "first_name": "ياسر",
+    "last_name": "التقني",
+    "username": "yasser_dev",
+    "email": "yasser@example.com",
+    "password": "Password123!",
+    "password_confirmation": "Password123!",
+    "role": "developer"
+}
+
+### 3. Login with Email or Username
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: {{contentType}}
+Accept: {{accept}}
+Accept-Language: {{acceptLanguage}}
+
+{
+    "login": "saad@example.com",
+    "password": "Password123!"
+}
+
+### 4. Get Current Profile (Me)
+@authToken = {{login.response.body.data.token}}
+GET {{baseUrl}}/auth/me
+Accept: {{accept}}
+Accept-Language: {{acceptLanguage}}
+Authorization: Bearer {{authToken}}
+
+### 5. Logout
+POST {{baseUrl}}/auth/logout
+Accept: {{accept}}
+Accept-Language: {{acceptLanguage}}
+Authorization: Bearer {{authToken}}
+
