@@ -67,4 +67,3 @@ class PwaPolicy
         return $pwa->is_published && $pwa->status === PwaStatus::Approved;
     }
 }
-

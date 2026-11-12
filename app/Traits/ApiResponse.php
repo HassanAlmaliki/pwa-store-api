@@ -2,6 +2,7 @@
 
 namespace App\Traits;
 
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Http\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -24,6 +25,34 @@ trait ApiResponse
     }
 
     /**
+     * Return a standardized paginated JSON response.
+     */
+    protected function paginatedResponse(
+        LengthAwarePaginator $paginator,
+        string $resourceClass,
+        ?string $message = null
+    ): JsonResponse {
+        return response()->json([
+            'success' => true,
+            'message' => $message ?? __('messages.success'),
+            'data' => $resourceClass::collection($paginator->items()),
+            'meta' => [
+                'current_page' => $paginator->currentPage(),
+                'per_page' => $paginator->perPage(),
+                'total' => $paginator->total(),
+                'last_page' => $paginator->lastPage(),
+            ],
+            'links' => [
+                'first' => $paginator->url(1),
+                'last' => $paginator->url($paginator->lastPage()),
+                'prev' => $paginator->previousPageUrl(),
+                'next' => $paginator->nextPageUrl(),
+            ],
+            'errors' => null,
+        ]);
+    }
+
+    /**
      * Return a standardized error JSON response.
      */
     protected function errorResponse(
@@ -40,4 +69,3 @@ trait ApiResponse
         ], $code);
     }
 }
-

@@ -20,4 +20,3 @@ return [
     'too_many_requests' => 'Too many attempts. Please try again later.',
     'server_error' => 'An unexpected server error occurred. Please try again later.',
 ];
-

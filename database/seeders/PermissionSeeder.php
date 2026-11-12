@@ -70,4 +70,3 @@ class PermissionSeeder extends Seeder
         $adminRole->syncPermissions(Permission::all());
     }
 }
-
