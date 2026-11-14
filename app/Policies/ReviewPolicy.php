@@ -26,16 +26,16 @@ class ReviewPolicy
 
     public function create(User $user): bool
     {
-        return $user->can('reviews.create') || $user->hasRole(['user', 'developer']);
+        return $user->can('reviews.create');
     }
 
     public function update(User $user, Review $review): bool
     {
-        return $user->id === $review->user_id;
+        return $user->id === $review->user_id && $user->can('reviews.update-own');
     }
 
     public function delete(User $user, Review $review): bool
     {
-        return $user->id === $review->user_id;
+        return $user->id === $review->user_id && $user->can('reviews.delete-own');
     }
 }

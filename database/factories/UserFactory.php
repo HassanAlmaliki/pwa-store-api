@@ -25,7 +25,7 @@ class UserFactory extends Factory
             'email' => fake()->unique()->safeEmail(),
             'password' => static::$password ??= Hash::make('password'),
             'phone' => fake()->phoneNumber(),
-            'bio' => fake('ar_SA')->realText(100),
+            'bio' => 'مطور برمجيات ومهتم بتطبيقات الويب التقدمية.',
             'avatar_url' => 'https://ui-avatars.com/api/?name='.urlencode(fake()->name()).'&background=random',
             'country' => 'السعودية',
             'city' => 'الرياض',

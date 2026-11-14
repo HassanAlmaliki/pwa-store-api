@@ -19,4 +19,14 @@ return [
     'validation_failed' => 'The given data was invalid.',
     'too_many_requests' => 'Too many attempts. Please try again later.',
     'server_error' => 'An unexpected server error occurred. Please try again later.',
+
+    // Installations & Reviews
+    'installed_successfully' => 'PWA installed successfully.',
+    'already_installed' => 'PWA is already installed.',
+    'review_added_successfully' => 'Your review has been submitted successfully.',
+    'review_updated_successfully' => 'Your review has been updated successfully.',
+    'review_deleted_successfully' => 'Review deleted successfully.',
+    'cannot_review_own_pwa' => 'You cannot review your own application.',
+    'already_reviewed' => 'You have already submitted a review for this application.',
+    'install_required_for_review' => 'You must install the application before submitting a review.',
 ];

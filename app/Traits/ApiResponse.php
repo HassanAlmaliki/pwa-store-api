@@ -25,6 +25,16 @@ trait ApiResponse
     }
 
     /**
+     * Return a standardized 201 Created JSON response.
+     */
+    protected function createdResponse(
+        mixed $data = null,
+        ?string $message = null
+    ): JsonResponse {
+        return $this->successResponse($data, $message ?? __('messages.created'), Response::HTTP_CREATED);
+    }
+
+    /**
      * Return a standardized paginated JSON response.
      */
     protected function paginatedResponse(
