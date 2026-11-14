@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\Api\V1\AuthController;
+use App\Http\Controllers\Api\V1\CategoryController;
+use App\Http\Controllers\Api\V1\PwaController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->middleware('throttle:api')->group(function (): void {
@@ -19,4 +21,11 @@ Route::prefix('v1')->middleware('throttle:api')->group(function (): void {
             Route::post('logout', [AuthController::class, 'logout']);
         });
     });
+
+    // Public routes (No authentication required)
+    Route::get('pwas', [PwaController::class, 'index']);
+    Route::get('pwas/{slug}', [PwaController::class, 'show']);
+    Route::get('pwas/{slug}/reviews', [PwaController::class, 'reviews']);
+
+    Route::get('categories', [CategoryController::class, 'index']);
 });

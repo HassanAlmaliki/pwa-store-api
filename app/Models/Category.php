@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Cache;
 
 class Category extends Model
 {
@@ -31,6 +32,19 @@ class Category extends Model
             'is_active' => 'boolean',
             'sort_order' => 'integer',
         ];
+    }
+
+    public const CACHE_KEY = 'categories_tree_public';
+
+    protected static function booted(): void
+    {
+        static::saved(function (): void {
+            Cache::forget(self::CACHE_KEY);
+        });
+
+        static::deleted(function (): void {
+            Cache::forget(self::CACHE_KEY);
+        });
     }
 
     public function parent(): BelongsTo

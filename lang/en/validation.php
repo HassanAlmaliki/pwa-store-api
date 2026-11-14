@@ -28,4 +28,3 @@ return [
         'login' => 'email or username',
     ],
 ];
-
