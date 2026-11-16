@@ -13,6 +13,10 @@ class PwaPolicy
      */
     public function before(User $user, string $ability): ?bool
     {
+        if ($ability === 'review') {
+            return null;
+        }
+
         if ($user->hasRole('admin')) {
             return true;
         }
@@ -59,7 +63,11 @@ class PwaPolicy
 
     public function review(User $user, Pwa $pwa): bool
     {
-        return $user->can('pwas.review') || $user->hasRole('moderator');
+        if ($user->id === $pwa->developer_id) {
+            return false;
+        }
+
+        return $user->can('pwas.review') || $user->hasRole(['moderator', 'admin']);
     }
 
     public function install(User $user, Pwa $pwa): bool

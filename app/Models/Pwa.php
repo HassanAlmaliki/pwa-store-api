@@ -106,6 +106,11 @@ class Pwa extends Model
         return $this->hasMany(Installation::class);
     }
 
+    public function moderationLogs(): HasMany
+    {
+        return $this->hasMany(ModerationLog::class);
+    }
+
     public function scopePublished(Builder $query): Builder
     {
         return $query->where('status', self::STATUS_APPROVED)

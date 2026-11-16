@@ -40,4 +40,10 @@ return [
     'cannot_update_pending_pwa' => 'لا يمكن تعديل التطبيق أثناء وجوده قيد المراجعة.',
     'cannot_resubmit_pwa' => 'يمكن إعادة إرسال التطبيقات المرفوضة أو المسودات فقط للمراجعة.',
     'dashboard_retrieved_successfully' => 'تم جلب بيانات لوحة التحكم بنجاح.',
+
+    // Moderator specific
+    'pwa_approved_successfully' => 'تمت الموافقة على التطبيق ونشره بنجاح.',
+    'pwa_rejected_successfully' => 'تم رفض التطبيق بنجاح وتسجيل السبب.',
+    'pwa_not_pending' => 'هذا التطبيق ليس قيد المراجعة حالياً.',
+    'cannot_review_own_pwa_as_moderator' => 'لا يمكنك مراجعة أو تغيير حالة تطبيق تملكه.',
 ];
