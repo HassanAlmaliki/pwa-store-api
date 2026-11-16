@@ -555,4 +555,67 @@ class PublicApiTest extends TestCase
         // (plus optional cache/session query if any)
         $this->assertLessThanOrEqual(4, $queryCount, "Detected N+1 or redundant queries. Total executed: {$queryCount}");
     }
+
+    public function test_public_responses_do_not_leak_sensitive_developer_or_reviewer_fields(): void
+    {
+        $admin = User::factory()->create([
+            'email' => 'admin_secret@pwa.store',
+            'phone' => '+966509999999',
+        ]);
+
+        $dev = User::factory()->create([
+            'email' => 'dev_confidential@pwa.store',
+            'phone' => '+966508888888',
+        ]);
+
+        $reviewer = User::factory()->create([
+            'email' => 'reviewer_private@pwa.store',
+            'phone' => '+966507777777',
+        ]);
+
+        $cat = Category::factory()->create();
+
+        $pwa = Pwa::factory()->approved()->create([
+            'developer_id' => $dev->id,
+            'category_id' => $cat->id,
+            'reviewed_by' => $admin->id,
+            'rejection_reason' => 'hidden internal memo',
+            'slug' => 'privacy-checked-app',
+        ]);
+
+        Review::factory()->create([
+            'pwa_id' => $pwa->id,
+            'user_id' => $reviewer->id,
+            'is_approved' => true,
+        ]);
+
+        // 1. Test PWAs list
+        $listResponse = $this->getJson('/api/v1/pwas');
+        $listResponse->assertOk()
+            ->assertJsonMissing([
+                'email' => 'dev_confidential@pwa.store',
+                'phone' => '+966508888888',
+                'rejection_reason' => 'hidden internal memo',
+                'reviewed_by' => $admin->id,
+            ]);
+
+        // 2. Test PWA details
+        $showResponse = $this->getJson('/api/v1/pwas/privacy-checked-app');
+        $showResponse->assertOk()
+            ->assertJsonMissing([
+                'email' => 'dev_confidential@pwa.store',
+                'phone' => '+966508888888',
+                'email' => 'admin_secret@pwa.store',
+                'rejection_reason' => 'hidden internal memo',
+                'reviewed_by' => $admin->id,
+            ]);
+
+        // 3. Test PWA reviews list
+        $reviewsResponse = $this->getJson('/api/v1/pwas/privacy-checked-app/reviews');
+        $reviewsResponse->assertOk()
+            ->assertJsonMissing([
+                'email' => 'reviewer_private@pwa.store',
+                'phone' => '+966507777777',
+            ]);
+    }
 }

@@ -47,6 +47,14 @@ class CategoryService
      */
     public function clearCategoriesCache(): void
     {
+        static::clearCache();
+    }
+
+    /**
+     * Clear cached categories tree statically.
+     */
+    public static function clearCache(): void
+    {
         Cache::forget(Category::CACHE_KEY);
     }
 }

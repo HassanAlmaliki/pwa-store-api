@@ -64,6 +64,6 @@ class PwaPolicy
 
     public function install(User $user, Pwa $pwa): bool
     {
-        return $pwa->is_published && $pwa->status === PwaStatus::Approved;
+        return $user->can('pwas.install') && $pwa->is_published && $pwa->status === PwaStatus::Approved;
     }
 }
