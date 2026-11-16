@@ -29,4 +29,15 @@ return [
     'cannot_review_own_pwa' => 'لا يمكنك تقييم تطبيقك الخاص.',
     'already_reviewed' => 'لقد قمت بتقييم هذا التطبيق مسبقاً.',
     'install_required_for_review' => 'يجب تثبيت التطبيق أولاً لتتمكن من تقييمه.',
+
+    // Developer specific
+    'pwa_submitted_successfully' => 'تم تقديم التطبيق للمراجعة بنجاح.',
+    'pwa_updated_successfully' => 'تم تحديث بيانات التطبيق بنجاح.',
+    'pwa_resubmitted_successfully' => 'تمت إعادة إرسال التطبيق للمراجعة بنجاح.',
+    'pwa_manifest_exists' => 'لديك تطبيق مسجل بالفعل بهذا الرابط (Manifest URL).',
+    'max_pending_pwas_reached' => 'لقد وصلت للحد الأقصى المسموح به من التطبيقات المعلقة قيد المراجعة (:max).',
+    'cannot_update_approved_pwa' => 'لا يمكن تعديل التطبيقات المعتمدة في الإصدار الحالي.',
+    'cannot_update_pending_pwa' => 'لا يمكن تعديل التطبيق أثناء وجوده قيد المراجعة.',
+    'cannot_resubmit_pwa' => 'يمكن إعادة إرسال التطبيقات المرفوضة أو المسودات فقط للمراجعة.',
+    'dashboard_retrieved_successfully' => 'تم جلب بيانات لوحة التحكم بنجاح.',
 ];

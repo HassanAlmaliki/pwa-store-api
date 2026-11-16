@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\CategoryController;
+use App\Http\Controllers\Api\V1\DeveloperDashboardController;
+use App\Http\Controllers\Api\V1\DeveloperPwaController;
 use App\Http\Controllers\Api\V1\InstallationController;
 use App\Http\Controllers\Api\V1\PwaController;
 use App\Http\Controllers\Api\V1\ReviewController;
@@ -49,6 +51,29 @@ Route::prefix('v1')->middleware('throttle:api')->group(function (): void {
 
             Route::delete('reviews/{id}', [ReviewController::class, 'destroy'])
                 ->middleware('permission:reviews.delete-own');
+        });
+    });
+
+    // Developer routes (Prefix: /api/v1/developer)
+    Route::prefix('developer')->middleware('auth:sanctum')->group(function (): void {
+        // Dashboard
+        Route::get('dashboard', [DeveloperDashboardController::class, 'index'])
+            ->middleware('permission:developer.dashboard');
+
+        // Developer PWAs list
+        Route::get('pwas', [DeveloperPwaController::class, 'index'])
+            ->middleware('permission:developer.dashboard');
+
+        // Developer write routes with throttle:write
+        Route::middleware('throttle:write')->group(function (): void {
+            Route::post('pwas', [DeveloperPwaController::class, 'store'])
+                ->middleware('permission:pwas.submit');
+
+            Route::match(['put', 'patch'], 'pwas/{id}', [DeveloperPwaController::class, 'update'])
+                ->middleware('permission:pwas.update-own');
+
+            Route::post('pwas/{id}/resubmit', [DeveloperPwaController::class, 'resubmit'])
+                ->middleware('permission:pwas.submit');
         });
     });
 });
