@@ -40,4 +40,10 @@ return [
     'cannot_update_pending_pwa' => 'Applications pending review cannot be modified.',
     'cannot_resubmit_pwa' => 'Only rejected or draft applications can be resubmitted for review.',
     'dashboard_retrieved_successfully' => 'Dashboard data retrieved successfully.',
+
+    // Moderator specific
+    'pwa_approved_successfully' => 'Application approved and published successfully.',
+    'pwa_rejected_successfully' => 'Application rejected successfully with reason recorded.',
+    'pwa_not_pending' => 'This application is not currently pending review.',
+    'cannot_review_own_pwa_as_moderator' => 'You cannot review or moderate an application that you own.',
 ];

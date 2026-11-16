@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\V1\CategoryController;
 use App\Http\Controllers\Api\V1\DeveloperDashboardController;
 use App\Http\Controllers\Api\V1\DeveloperPwaController;
 use App\Http\Controllers\Api\V1\InstallationController;
+use App\Http\Controllers\Api\V1\ModeratorPwaController;
 use App\Http\Controllers\Api\V1\PwaController;
 use App\Http\Controllers\Api\V1\ReviewController;
 use Illuminate\Support\Facades\Route;
@@ -74,6 +75,26 @@ Route::prefix('v1')->middleware('throttle:api')->group(function (): void {
 
             Route::post('pwas/{id}/resubmit', [DeveloperPwaController::class, 'resubmit'])
                 ->middleware('permission:pwas.submit');
+        });
+    });
+
+    // Moderator routes (Prefix: /api/v1/moderator)
+    Route::prefix('moderator')->middleware('auth:sanctum')->group(function (): void {
+        // Pending PWAs list
+        Route::get('pwas/pending', [ModeratorPwaController::class, 'pending'])
+            ->middleware('permission:pwas.view-pending');
+
+        // PWA details for moderation
+        Route::get('pwas/{id}', [ModeratorPwaController::class, 'show'])
+            ->middleware('permission:pwas.view-pending');
+
+        // Review decision routes with throttle:write
+        Route::middleware('throttle:write')->group(function (): void {
+            Route::post('pwas/{id}/approve', [ModeratorPwaController::class, 'approve'])
+                ->middleware('permission:pwas.review');
+
+            Route::post('pwas/{id}/reject', [ModeratorPwaController::class, 'reject'])
+                ->middleware('permission:pwas.review');
         });
     });
 });

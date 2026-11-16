@@ -59,9 +59,14 @@ return Application::configure(basePath: dirname(__DIR__))
             if ($request->is('api/*') || $request->expectsJson()) {
                 App::setLocale(SetLocale::determineLocale($request));
 
+                $customMessage = $e->getMessage();
+                $message = (! empty($customMessage) && ! str_contains($customMessage, 'This action is unauthorized') && ! str_contains($customMessage, 'User does not have'))
+                    ? $customMessage
+                    : __('messages.unauthorized');
+
                 return response()->json([
                     'success' => false,
-                    'message' => __('messages.unauthorized'),
+                    'message' => $message,
                     'data' => null,
                     'errors' => null,
                 ], 403);
