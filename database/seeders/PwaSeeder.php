@@ -14,6 +14,10 @@ class PwaSeeder extends Seeder
 {
     public function run(): void
     {
+        if (app()->isProduction()) {
+            return;
+        }
+
         $developers = User::role('developer')->get();
         $moderator = User::role('moderator')->first();
         $users = User::role('user')->get();

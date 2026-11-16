@@ -7,6 +7,11 @@ use App\Http\Resources\CategoryResource;
 use App\Services\CategoryService;
 use Illuminate\Http\JsonResponse;
 
+/**
+ * @group التصنيفات (Categories)
+ *
+ * استرجاع شجرة التصنيفات النشطة مع عدد التطبيقات المنشورة لكل تصنيف (مخزنة في الكاش).
+ */
 class CategoryController extends Controller
 {
     /**

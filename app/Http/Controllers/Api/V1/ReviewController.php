@@ -11,6 +11,11 @@ use App\Traits\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
+/**
+ * @group المراجعات والتقييمات (Reviews)
+ *
+ * إضافة تقييم ومراجعة للتطبيقات المنشورة (مراجعة واحدة لكل مستخدم)، وتحديث أو حذف المراجعة الخاصة بالمستخدم.
+ */
 class ReviewController extends Controller
 {
     use ApiResponse;

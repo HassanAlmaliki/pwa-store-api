@@ -10,6 +10,11 @@ use App\Traits\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
+/**
+ * @group التثبيت (Installations)
+ *
+ * تثبيت التطبيقات التقدمية للمستخدم المصادق، تتبع عدد التثبيتات، واستعراض سجل التطبيقات المثبتة للمستخدم.
+ */
 class InstallationController extends Controller
 {
     use ApiResponse;

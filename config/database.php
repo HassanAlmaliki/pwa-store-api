@@ -65,6 +65,23 @@ return [
             ], fn ($value) => ! is_null($value) && $value !== '') : [],
         ],
 
+        'testing_mysql' => [
+            'driver' => 'mysql',
+            'url' => env('TEST_DB_URL'),
+            'host' => env('TEST_DB_HOST', '127.0.0.1'),
+            'port' => env('TEST_DB_PORT', '33066'),
+            'database' => env('TEST_DB_DATABASE', 'pwa_store_test'),
+            'username' => env('TEST_DB_USERNAME', 'test_user'),
+            'password' => env('TEST_DB_PASSWORD', 'test_password'),
+            'unix_socket' => env('TEST_DB_SOCKET', ''),
+            'charset' => 'utf8mb4',
+            'collation' => 'utf8mb4_unicode_ci',
+            'prefix' => '',
+            'prefix_indexes' => true,
+            'strict' => true,
+            'engine' => null,
+        ],
+
         'mariadb' => [
             'driver' => 'mariadb',
             'url' => env('DB_URL'),

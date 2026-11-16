@@ -12,6 +12,11 @@ use App\Traits\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
+/**
+ * @group إدارة تطبيقات المطور (Developer PWAs)
+ *
+ * إضافة تطبيقات جديدة، تعديل بيانات التطبيقات المملوكة للمطور، وإعادة تقديم التطبيقات المرفوضة بعد المعالجة.
+ */
 class DeveloperPwaController extends Controller
 {
     use ApiResponse;
