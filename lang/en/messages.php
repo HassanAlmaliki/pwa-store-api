@@ -29,4 +29,15 @@ return [
     'cannot_review_own_pwa' => 'You cannot review your own application.',
     'already_reviewed' => 'You have already submitted a review for this application.',
     'install_required_for_review' => 'You must install the application before submitting a review.',
+
+    // Developer specific
+    'pwa_submitted_successfully' => 'Application submitted for review successfully.',
+    'pwa_updated_successfully' => 'Application details updated successfully.',
+    'pwa_resubmitted_successfully' => 'Application resubmitted for review successfully.',
+    'pwa_manifest_exists' => 'You already have an application registered with this Manifest URL.',
+    'max_pending_pwas_reached' => 'You have reached the maximum number of pending applications (:max).',
+    'cannot_update_approved_pwa' => 'Approved applications cannot be modified in the current version.',
+    'cannot_update_pending_pwa' => 'Applications pending review cannot be modified.',
+    'cannot_resubmit_pwa' => 'Only rejected or draft applications can be resubmitted for review.',
+    'dashboard_retrieved_successfully' => 'Dashboard data retrieved successfully.',
 ];
