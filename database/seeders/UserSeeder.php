@@ -12,6 +12,10 @@ class UserSeeder extends Seeder
 
     public function run(): void
     {
+        if (app()->isProduction()) {
+            return;
+        }
+
         $defaultPassword = env('SEEDER_DEFAULT_PASSWORD', 'Password123!');
         $hashedPassword = static::$hashedPassword ??= Hash::make($defaultPassword);
 

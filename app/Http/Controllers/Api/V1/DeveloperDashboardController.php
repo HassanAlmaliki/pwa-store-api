@@ -8,6 +8,11 @@ use App\Traits\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
+/**
+ * @group لوحة تحكم المطور (Developer Dashboard)
+ *
+ * استعراض الإحصائيات الشاملة لتطبيقات المطور (إجمالي التطبيقات، التثبيتات، متوسط التقييم، أحدث المراجعات، وأعلى التطبيقات أداءً).
+ */
 class DeveloperDashboardController extends Controller
 {
     use ApiResponse;

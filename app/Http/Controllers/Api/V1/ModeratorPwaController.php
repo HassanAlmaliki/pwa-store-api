@@ -11,6 +11,11 @@ use App\Traits\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
+/**
+ * @group بوابة المشرف (Moderator Portal)
+ *
+ * استعراض قائمة التطبيقات المعلقة بنظام الأقدم أولاً (FIFO)، فحص بيانات التطبيق والمطور، والموافقة على النشر أو الرفض مع سبب مطهر.
+ */
 class ModeratorPwaController extends Controller
 {
     use ApiResponse;

@@ -9,6 +9,11 @@ use Illuminate\Support\Facades\Cache;
 class CategoryService
 {
     /**
+     * Cache key for public categories tree.
+     */
+    public const CACHE_KEY = Category::CACHE_KEY;
+
+    /**
      * Cache duration: 10 minutes in seconds.
      */
     public const CACHE_TTL_SECONDS = 600;

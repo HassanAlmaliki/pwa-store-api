@@ -230,6 +230,39 @@ class ModeratorApiTest extends TestCase
             ->assertJsonPath('data.id', $pwa->id);
     }
 
+    public function test_categories_pwas_count_updates_after_approval_and_recalculation(): void
+    {
+        $moderator = $this->createModerator();
+        $category = Category::factory()->create([
+            'is_active' => true,
+            'parent_id' => null,
+        ]);
+
+        // 1. Initial categories request (populates cache)
+        $resBefore = $this->getJson('/api/v1/categories')->assertOk();
+        $catDataBefore = collect($resBefore->json('data'))->firstWhere('id', $category->id);
+        $this->assertNotNull($catDataBefore);
+        $this->assertSame(0, $catDataBefore['pwas_count']);
+
+        // 2. Create pending PWA in this category
+        $pwa = $this->createPendingPwa();
+        $pwa->update(['category_id' => $category->id]);
+
+        // While pending, pwas_count should still be cached as 0
+        $resCached = $this->getJson('/api/v1/categories')->assertOk();
+        $catDataCached = collect($resCached->json('data'))->firstWhere('id', $category->id);
+        $this->assertSame(0, $catDataCached['pwas_count']);
+
+        // 3. Approve PWA -> invalidates Category::CACHE_KEY
+        $this->postJson("/api/v1/moderator/pwas/{$pwa->id}/approve")->assertOk();
+
+        // 4. Request categories again -> recalculated from DB
+        $resAfter = $this->getJson('/api/v1/categories')->assertOk();
+        $catDataAfter = collect($resAfter->json('data'))->firstWhere('id', $category->id);
+        $this->assertNotNull($catDataAfter);
+        $this->assertSame(1, $catDataAfter['pwas_count']);
+    }
+
     // =========================================================================
     // 4. Reject PWA & Sanitization & Developer Visibility
     // =========================================================================
@@ -247,6 +280,15 @@ class ModeratorApiTest extends TestCase
 
         // 2. Short reason (< 10 chars) -> 422
         $this->postJson("/api/v1/moderator/pwas/{$pwa->id}/reject", ['reason' => 'قصير'])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['reason']);
+
+        // 2b. Reason with only HTML tags (e.g. <b></b>) -> sanitized to empty -> 422
+        $this->postJson("/api/v1/moderator/pwas/{$pwa->id}/reject", ['reason' => '<b></b>'])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['reason']);
+
+        $this->postJson("/api/v1/moderator/pwas/{$pwa->id}/reject", ['reason' => '<div>   <b>   </b>   </div>'])
             ->assertUnprocessable()
             ->assertJsonValidationErrors(['reason']);
 

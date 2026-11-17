@@ -11,6 +11,11 @@ use App\Http\Resources\ReviewResource;
 use App\Services\PwaService;
 use Illuminate\Http\JsonResponse;
 
+/**
+ * @group التطبيقات العامة (Public PWAs)
+ *
+ * تصفح تطبيقات الويب التقدمية المنشورة، البحث، التصفية حسب التصنيف، وعرض التفاصيل والمراجعات دون حاجة لتسجيل الدخول.
+ */
 class PwaController extends Controller
 {
     /**
