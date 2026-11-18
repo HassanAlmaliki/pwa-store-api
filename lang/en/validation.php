@@ -15,6 +15,7 @@ return [
     'required' => 'The :attribute field is required.',
     'string' => 'The :attribute field must be a string.',
     'unique' => 'The :attribute has already been taken.',
+    'at_least_one_field_required' => 'At least one field is required for update.',
 
     'attributes' => [
         'first_name' => 'first name',

@@ -34,7 +34,9 @@ class AppServiceProvider extends ServiceProvider
 
         // Rate Limiters
         RateLimiter::for('login', function (Request $request) {
-            $throttleKey = Str::transliterate(Str::lower($request->input('login', '')).'|'.$request->ip());
+            $rawLogin = $request->input('login');
+            $login = is_string($rawLogin) ? $rawLogin : '';
+            $throttleKey = Str::transliterate(Str::lower($login).'|'.$request->ip());
 
             return Limit::perMinute(5)->by($throttleKey);
         });

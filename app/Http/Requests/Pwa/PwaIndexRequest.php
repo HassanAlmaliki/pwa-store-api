@@ -19,7 +19,7 @@ class PwaIndexRequest extends FormRequest
             'category' => ['nullable', 'string', Rule::exists('categories', 'slug')],
             'sort' => ['nullable', 'string', Rule::in(['newest', 'popular', 'top_rated'])],
             'per_page' => ['nullable', 'integer', 'min:1', 'max:50'],
-            'page' => ['nullable', 'integer', 'min:1'],
+            'page' => ['nullable', 'integer', 'min:1', 'max:10000'],
         ];
     }
 }

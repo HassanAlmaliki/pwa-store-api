@@ -32,13 +32,45 @@ class DeveloperPwaUpdateRequest extends FormRequest
                 Rule::exists('categories', 'id')->where('is_active', true),
             ],
             'short_description' => ['sometimes', 'required', 'string', 'max:255'],
-            'description' => ['sometimes', 'nullable', 'string'],
+            'description' => ['sometimes', 'nullable', 'string', 'max:5000'],
             'manifest_url' => ['sometimes', 'required', 'url', 'starts_with:https://', 'max:500'],
             'start_url' => ['sometimes', 'required', 'url', 'starts_with:https://', 'max:500'],
             'icon_url' => ['sometimes', 'nullable', 'url', 'starts_with:https://', 'max:500'],
             'screenshots' => ['sometimes', 'nullable', 'array', 'max:8'],
             'screenshots.*' => ['required', 'url', 'starts_with:https://', 'max:500'],
-            'version' => ['sometimes', 'nullable', 'string', 'regex:/^\d+\.\d+\.\d+$/'],
+            'version' => ['sometimes', 'nullable', 'string', 'regex:/^\d{1,4}\.\d{1,4}\.\d{1,4}$/', 'max:30'],
         ];
+    }
+
+    /**
+     * Configure the validator instance.
+     */
+    public function withValidator($validator): void
+    {
+        $validator->after(function ($validator): void {
+            $updatableFields = [
+                'name',
+                'category_id',
+                'short_description',
+                'description',
+                'manifest_url',
+                'start_url',
+                'icon_url',
+                'screenshots',
+                'version',
+            ];
+
+            $hasValidField = false;
+            foreach ($updatableFields as $field) {
+                if ($this->has($field) && $this->input($field) !== null) {
+                    $hasValidField = true;
+                    break;
+                }
+            }
+
+            if (! $hasValidField) {
+                $validator->errors()->add('payload', __('validation.at_least_one_field_required'));
+            }
+        });
     }
 }

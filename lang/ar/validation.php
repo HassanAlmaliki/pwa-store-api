@@ -43,8 +43,10 @@ return [
     'string' => 'يجب أن يكون :attribute نصاً.',
     'unique' => 'قيمة :attribute مستخدمة بالفعل وغير متاحة.',
     'url' => 'تنسيق رابط :attribute غير صالح.',
+    'at_least_one_field_required' => 'يجب تقديم حقل واحد على الأقل للتحديث.',
 
     'attributes' => [
+        'payload' => 'البيانات',
         'first_name' => 'الاسم الأول',
         'last_name' => 'اسم العائلة',
         'username' => 'اسم المستخدم',

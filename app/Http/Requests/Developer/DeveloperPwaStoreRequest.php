@@ -31,13 +31,13 @@ class DeveloperPwaStoreRequest extends FormRequest
                 Rule::exists('categories', 'id')->where('is_active', true),
             ],
             'short_description' => ['required', 'string', 'max:255'],
-            'description' => ['nullable', 'string'],
+            'description' => ['nullable', 'string', 'max:5000'],
             'manifest_url' => ['required', 'url', 'starts_with:https://', 'max:500'],
             'start_url' => ['required', 'url', 'starts_with:https://', 'max:500'],
             'icon_url' => ['nullable', 'url', 'starts_with:https://', 'max:500'],
             'screenshots' => ['nullable', 'array', 'max:8'],
             'screenshots.*' => ['required', 'url', 'starts_with:https://', 'max:500'],
-            'version' => ['nullable', 'string', 'regex:/^\d+\.\d+\.\d+$/'],
+            'version' => ['nullable', 'string', 'regex:/^\d{1,4}\.\d{1,4}\.\d{1,4}$/', 'max:30'],
         ];
     }
 }
