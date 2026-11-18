@@ -28,10 +28,10 @@ class AuthController extends Controller
         $role = $validated['role'];
         unset($validated['role']);
 
-        $validated['is_active'] = true;
-        $validated['is_verified'] = false;
-
-        $user = User::create($validated);
+        $user = new User($validated);
+        $user->is_active = true;
+        $user->is_verified = false;
+        $user->save();
         $user->assignRole($role);
 
         $token = $user->createToken('auth_token')->plainTextToken;
@@ -69,7 +69,7 @@ class AuthController extends Controller
             );
         }
 
-        $user->update(['last_login_at' => now()]);
+        $user->forceFill(['last_login_at' => now()])->save();
 
         $token = $user->createToken('auth_token')->plainTextToken;
 

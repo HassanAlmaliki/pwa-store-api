@@ -29,10 +29,6 @@ class User extends Authenticatable
         'avatar_url',
         'country',
         'city',
-        'is_verified',
-        'email_verified_at',
-        'last_login_at',
-        'is_active',
     ];
 
     protected $hidden = [

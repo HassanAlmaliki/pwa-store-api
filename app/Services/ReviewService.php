@@ -68,22 +68,24 @@ class ReviewService
         return DB::transaction(function () use ($user, $pwa, $data, $existing): Review {
             if ($existing && $existing->trashed()) {
                 $existing->restore();
-                $existing->update([
+                $existing->fill([
                     'rating' => $data['rating'],
                     'title' => $data['title'] ?? null,
                     'content' => $data['content'] ?? null,
-                    'is_approved' => true,
                 ]);
+                $existing->is_approved = true;
+                $existing->save();
                 $review = $existing;
             } else {
-                $review = Review::create([
+                $review = new Review([
                     'pwa_id' => $pwa->id,
                     'user_id' => $user->id,
                     'rating' => $data['rating'],
                     'title' => $data['title'] ?? null,
                     'content' => $data['content'] ?? null,
-                    'is_approved' => true,
                 ]);
+                $review->is_approved = true;
+                $review->save();
             }
 
             // Recalculate average and count within the same transaction

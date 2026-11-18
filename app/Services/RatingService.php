@@ -21,10 +21,10 @@ class RatingService
         $count = (int) ($stats->total_count ?? 0);
         $average = $count > 0 ? round((float) $stats->avg_rating, 2) : 0.00;
 
-        $pwa->update([
+        $pwa->forceFill([
             'rating_average' => $average,
             'review_count' => $count,
-        ]);
+        ])->save();
 
         return $pwa;
     }

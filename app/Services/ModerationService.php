@@ -101,13 +101,13 @@ class ModerationService
                 ]);
             }
 
-            $pwa->update([
+            $pwa->forceFill([
                 'status' => PwaStatus::Approved,
                 'is_published' => true,
                 'reviewed_by' => $moderator->id,
                 'reviewed_at' => now(),
                 'rejection_reason' => null,
-            ]);
+            ])->save();
 
             ModerationLog::create([
                 'pwa_id' => $pwa->id,
@@ -158,13 +158,13 @@ class ModerationService
 
             $cleanReason = trim(strip_tags($reason));
 
-            $pwa->update([
+            $pwa->forceFill([
                 'status' => PwaStatus::Rejected,
                 'is_published' => false,
                 'reviewed_by' => $moderator->id,
                 'reviewed_at' => now(),
                 'rejection_reason' => $cleanReason,
-            ]);
+            ])->save();
 
             ModerationLog::create([
                 'pwa_id' => $pwa->id,

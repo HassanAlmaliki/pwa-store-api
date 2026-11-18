@@ -84,15 +84,16 @@ class CreateAdminCommand extends Command
         // Ensure role exists
         Role::firstOrCreate(['name' => $role, 'guard_name' => 'web']);
 
-        $user = User::create([
+        $user = new User([
             'first_name' => $firstName ?: 'Admin',
             'last_name' => $lastName ?: 'User',
             'username' => $username,
             'email' => $email,
             'password' => Hash::make($password),
-            'is_active' => true,
-            'is_verified' => true,
         ]);
+        $user->is_active = true;
+        $user->is_verified = true;
+        $user->save();
 
         $user->assignRole($role);
 

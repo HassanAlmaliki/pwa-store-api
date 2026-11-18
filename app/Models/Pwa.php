@@ -27,7 +27,6 @@ class Pwa extends Model
     public const STATUS_REJECTED = 'rejected';
 
     protected $fillable = [
-        'developer_id',
         'category_id',
         'name',
         'slug',
@@ -38,14 +37,6 @@ class Pwa extends Model
         'icon_url',
         'screenshots',
         'version',
-        'status',
-        'rejection_reason',
-        'reviewed_by',
-        'reviewed_at',
-        'is_published',
-        'install_count',
-        'rating_average',
-        'review_count',
     ];
 
     protected function casts(): array
