@@ -189,5 +189,11 @@ php artisan scribe:generate
 
 ---
 
+## 🔒 أمان الواجهة الأمامية وعرض النصوص (Frontend Security Notice)
+
+يقوم الـ API بتطهير المدخلات وفحص الروابط والنصوص بدقة ضد هجمات الحقن البرمجي (XSS و SSRF)، ومع ذلك يجب على مطوري الواجهة الأمامية (Frontend) الالتزام بعرض النصوص كنصوص خام فقط (`text content` / `textContent`)، وعدم استخدام وسوم العرض المباشر للـ HTML مثل `innerHTML` أو `dangerouslySetInnerHTML` في أطر العمل كـ React أو Vue لتفادي أي ثغرات من جانب العميل.
+
+---
+
 ## 🛡️ رخصة المشروع
 المشروع مبني ومرخص وفق رخصة [MIT License](LICENSE).

@@ -42,7 +42,7 @@ class CreateAdminCommand extends Command
         }
 
         // 1. Email input and validation
-        $email = (string) ($this->option('email') ?: $this->ask('Enter email address'));
+        $email = strtolower(trim((string) ($this->option('email') ?: $this->ask('Enter email address'))));
         $emailValidator = Validator::make(['email' => $email], [
             'email' => ['required', 'string', 'email:rfc', 'max:255', 'unique:users,email'],
         ]);
@@ -53,7 +53,7 @@ class CreateAdminCommand extends Command
         }
 
         // 2. Username input and validation
-        $username = (string) ($this->option('username') ?: $this->ask('Enter username'));
+        $username = strtolower(trim((string) ($this->option('username') ?: $this->ask('Enter username'))));
         $userValidator = Validator::make(['username' => $username], [
             'username' => ['required', 'string', 'min:3', 'max:50', 'regex:/^[a-zA-Z0-9_]+$/', 'unique:users,username'],
         ]);

@@ -43,6 +43,7 @@ return [
     'string' => 'يجب أن يكون :attribute نصاً.',
     'unique' => 'قيمة :attribute مستخدمة بالفعل وغير متاحة.',
     'url' => 'تنسيق رابط :attribute غير صالح.',
+    'safe_public_url' => 'رابط :attribute غير صالح أو يشير إلى عنوان محلي أو غير آمن.',
     'at_least_one_field_required' => 'يجب تقديم حقل واحد على الأقل للتحديث.',
 
     'attributes' => [
