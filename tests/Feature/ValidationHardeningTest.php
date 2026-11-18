@@ -20,9 +20,13 @@ class ValidationHardeningTest extends TestCase
     use RefreshDatabase;
 
     protected User $developer;
+
     protected User $user;
+
     protected User $moderator;
+
     protected Category $category;
+
     protected Pwa $publishedPwa;
 
     protected function setUp(): void
