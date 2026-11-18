@@ -57,7 +57,7 @@ endpoints:
         name: sort
         description: ''
         required: false
-        example: newest
+        example: top_rated
         type: string
         enumValues:
           - newest
@@ -80,9 +80,9 @@ endpoints:
       page:
         custom: []
         name: page
-        description: 'Must be at least 1.'
+        description: 'Must be at least 1. Must not be greater than 10000.'
         required: false
-        example: 67
+        example: 7
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -91,9 +91,9 @@ endpoints:
     cleanBodyParameters:
       search: b
       category: architecto
-      sort: newest
+      sort: top_rated
       per_page: 22
-      page: 67
+      page: 7
     fileParameters: []
     responses:
       -
@@ -218,7 +218,7 @@ endpoints:
         name: sort
         description: ''
         required: false
-        example: newest
+        example: helpful
         type: string
         enumValues:
           - newest
@@ -240,7 +240,7 @@ endpoints:
       page:
         custom: []
         name: page
-        description: 'Must be at least 1.'
+        description: 'Must be at least 1. Must not be greater than 10000.'
         required: false
         example: 22
         type: integer
@@ -249,7 +249,7 @@ endpoints:
         nullable: true
         deprecated: false
     cleanBodyParameters:
-      sort: newest
+      sort: helpful
       per_page: 1
       page: 22
     fileParameters: []

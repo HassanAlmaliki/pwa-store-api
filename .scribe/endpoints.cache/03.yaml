@@ -44,7 +44,7 @@ endpoints:
       page:
         custom: []
         name: page
-        description: 'Must be at least 1.'
+        description: 'Must be at least 1. Must not be greater than 10000.'
         required: false
         example: 22
         type: integer

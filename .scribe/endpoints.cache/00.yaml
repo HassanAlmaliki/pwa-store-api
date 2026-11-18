@@ -33,7 +33,7 @@ endpoints:
       first_name:
         custom: []
         name: first_name
-        description: 'يجب ألا يتجاوز طول value 100 حرفاً.'
+        description: 'Must match the regex /^[\p{L}\p{M}\s''.\-]+$/u. يجب ألا يتجاوز طول value 100 حرفاً.'
         required: true
         example: b
         type: string
@@ -44,7 +44,7 @@ endpoints:
       last_name:
         custom: []
         name: last_name
-        description: 'يجب ألا يتجاوز طول value 100 حرفاً.'
+        description: 'Must match the regex /^[\p{L}\p{M}\s''.\-]+$/u. يجب ألا يتجاوز طول value 100 حرفاً.'
         required: true
         example: 'n'
         type: string
@@ -77,7 +77,7 @@ endpoints:
       password:
         custom: []
         name: password
-        description: 'يجب أن يتكون value من 8 أحرف على الأقل.'
+        description: 'يجب أن يتكون value من 8 أحرف على الأقل. يجب ألا يتجاوز طول value 72 حرفاً.'
         required: true
         example: 'BNvYgxwmi/#iw/kX'
         type: string
@@ -101,7 +101,7 @@ endpoints:
         name: role
         description: ''
         required: true
-        example: user
+        example: developer
         type: string
         enumValues:
           - user
@@ -116,7 +116,7 @@ endpoints:
       email: rowan.gulgowski@example.com
       password: 'BNvYgxwmi/#iw/kX'
       phone: w
-      role: user
+      role: developer
     fileParameters: []
     responses: []
     responseFields: []
@@ -152,9 +152,9 @@ endpoints:
       login:
         custom: []
         name: login
-        description: ''
+        description: 'يجب ألا يتجاوز طول value 255 حرفاً.'
         required: true
-        example: architecto
+        example: b
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -163,17 +163,17 @@ endpoints:
       password:
         custom: []
         name: password
-        description: ''
+        description: 'يجب ألا يتجاوز طول value 255 حرفاً.'
         required: true
-        example: '|]|{+-'
+        example: ']|{+-0pBNvYg'
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      login: architecto
-      password: '|]|{+-'
+      login: b
+      password: ']|{+-0pBNvYg'
     fileParameters: []
     responses: []
     responseFields: []
