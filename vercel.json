@@ -9,7 +9,20 @@
   },
   "routes": [
     {
-      "handle": "filesystem"
+      "src": "/docs/?$",
+      "dest": "/docs/index.html"
+    },
+    {
+      "src": "/docs/(.*)",
+      "dest": "/docs/$1"
+    },
+    {
+      "src": "/favicon.ico",
+      "dest": "/favicon.ico"
+    },
+    {
+      "src": "/robots.txt",
+      "dest": "/robots.txt"
     },
     {
       "src": "/(.*)",
