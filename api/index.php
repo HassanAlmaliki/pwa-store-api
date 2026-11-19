@@ -24,5 +24,9 @@ foreach ($directories as $dir) {
     }
 }
 
+// Prevent Symfony/Laravel from stripping the "/api" prefix from REQUEST_URI
+$_SERVER['SCRIPT_NAME'] = '/index.php';
+$_SERVER['PHP_SELF'] = '/index.php';
+
 // Forward serverless request to Laravel's public entry point
 require __DIR__.'/../public/index.php';
