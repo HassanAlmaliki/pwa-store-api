@@ -3,6 +3,28 @@
 use Illuminate\Support\Str;
 use Pdo\Mysql;
 
+$mysqlSslCa = (static function (): ?string {
+    $configured = env('MYSQL_ATTR_SSL_CA');
+
+    if (is_string($configured) && $configured !== '' && file_exists($configured)) {
+        return $configured;
+    }
+
+    if (PHP_OS_FAMILY === 'Linux') {
+        foreach ([
+            '/etc/pki/tls/certs/ca-bundle.crt',
+            '/etc/ssl/certs/ca-certificates.crt',
+            '/etc/ssl/certs/ca-bundle.crt',
+        ] as $candidate) {
+            if (file_exists($candidate)) {
+                return $candidate;
+            }
+        }
+    }
+
+    return null;
+})();
+
 return [
 
     /*
@@ -60,7 +82,7 @@ return [
             'strict' => true,
             'engine' => null,
             'options' => extension_loaded('pdo_mysql') ? array_filter([
-                (class_exists(Mysql::class) ? Mysql::ATTR_SSL_CA : PDO::MYSQL_ATTR_SSL_CA) => env('MYSQL_ATTR_SSL_CA'),
+                (class_exists(Mysql::class) ? Mysql::ATTR_SSL_CA : PDO::MYSQL_ATTR_SSL_CA) => $mysqlSslCa,
                 (class_exists(Mysql::class) ? Mysql::ATTR_SSL_VERIFY_SERVER_CERT : PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT) => env('MYSQL_ATTR_SSL_VERIFY_SERVER_CERT', true),
                 PDO::ATTR_TIMEOUT => (int) env('DB_TIMEOUT', 30),
             ], fn ($value) => ! is_null($value) && $value !== '') : [],
@@ -99,7 +121,7 @@ return [
             'strict' => true,
             'engine' => null,
             'options' => extension_loaded('pdo_mysql') ? array_filter([
-                (class_exists(Mysql::class) ? Mysql::ATTR_SSL_CA : PDO::MYSQL_ATTR_SSL_CA) => env('MYSQL_ATTR_SSL_CA'),
+                (class_exists(Mysql::class) ? Mysql::ATTR_SSL_CA : PDO::MYSQL_ATTR_SSL_CA) => $mysqlSslCa,
                 (class_exists(Mysql::class) ? Mysql::ATTR_SSL_VERIFY_SERVER_CERT : PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT) => env('MYSQL_ATTR_SSL_VERIFY_SERVER_CERT', true),
                 PDO::ATTR_TIMEOUT => (int) env('DB_TIMEOUT', 30),
             ], fn ($value) => ! is_null($value) && $value !== '') : [],
