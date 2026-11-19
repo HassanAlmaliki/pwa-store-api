@@ -62,6 +62,7 @@ return [
             'options' => extension_loaded('pdo_mysql') ? array_filter([
                 (class_exists(Mysql::class) ? Mysql::ATTR_SSL_CA : PDO::MYSQL_ATTR_SSL_CA) => env('MYSQL_ATTR_SSL_CA'),
                 (class_exists(Mysql::class) ? Mysql::ATTR_SSL_VERIFY_SERVER_CERT : PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT) => env('MYSQL_ATTR_SSL_VERIFY_SERVER_CERT', true),
+                PDO::ATTR_TIMEOUT => (int) env('DB_TIMEOUT', 30),
             ], fn ($value) => ! is_null($value) && $value !== '') : [],
         ],
 
@@ -100,6 +101,7 @@ return [
             'options' => extension_loaded('pdo_mysql') ? array_filter([
                 (class_exists(Mysql::class) ? Mysql::ATTR_SSL_CA : PDO::MYSQL_ATTR_SSL_CA) => env('MYSQL_ATTR_SSL_CA'),
                 (class_exists(Mysql::class) ? Mysql::ATTR_SSL_VERIFY_SERVER_CERT : PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT) => env('MYSQL_ATTR_SSL_VERIFY_SERVER_CERT', true),
+                PDO::ATTR_TIMEOUT => (int) env('DB_TIMEOUT', 30),
             ], fn ($value) => ! is_null($value) && $value !== '') : [],
         ],
 
