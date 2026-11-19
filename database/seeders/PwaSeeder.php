@@ -27,6 +27,9 @@ class PwaSeeder extends Seeder
             return;
         }
 
+        Pwa::unguard();
+        Review::unguard();
+
         $apps = [
             [
                 'name' => 'صلاتي ونبض القبلة',
@@ -353,5 +356,8 @@ class PwaSeeder extends Seeder
                 ]);
             }
         }
+
+        Pwa::reguard();
+        Review::reguard();
     }
 }

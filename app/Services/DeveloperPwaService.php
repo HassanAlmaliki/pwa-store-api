@@ -208,12 +208,12 @@ class DeveloperPwaService
                 ]);
             }
 
-            $pwa->update([
+            $pwa->forceFill([
                 'status' => PwaStatus::Pending,
                 'rejection_reason' => null,
                 'reviewed_by' => null,
                 'reviewed_at' => null,
-            ]);
+            ])->save();
 
             return $pwa->fresh(['category:id,name,name_ar,slug']);
         });

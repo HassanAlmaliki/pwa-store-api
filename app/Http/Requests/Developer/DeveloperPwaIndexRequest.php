@@ -27,7 +27,7 @@ class DeveloperPwaIndexRequest extends FormRequest
             'status' => ['sometimes', 'nullable', 'string', Rule::in(['draft', 'pending', 'approved', 'rejected'])],
             'search' => ['sometimes', 'nullable', 'string', 'min:2', 'max:100'],
             'per_page' => ['sometimes', 'integer', 'min:1', 'max:50'],
-            'page' => ['sometimes', 'integer', 'min:1'],
+            'page' => ['sometimes', 'integer', 'min:1', 'max:10000'],
         ];
     }
 }

@@ -21,8 +21,8 @@ class UserFactory extends Factory
         return [
             'first_name' => $arFaker->firstName(),
             'last_name' => $arFaker->lastName(),
-            'username' => fake()->unique()->userName(),
-            'email' => fake()->unique()->safeEmail(),
+            'username' => strtolower(fake()->unique()->userName()),
+            'email' => strtolower(fake()->unique()->safeEmail()),
             'password' => static::$password ??= Hash::make('password'),
             'phone' => fake()->phoneNumber(),
             'bio' => 'مطور برمجيات ومهتم بتطبيقات الويب التقدمية.',

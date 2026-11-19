@@ -42,7 +42,7 @@ class CreateAdminCommand extends Command
         }
 
         // 1. Email input and validation
-        $email = (string) ($this->option('email') ?: $this->ask('Enter email address'));
+        $email = strtolower(trim((string) ($this->option('email') ?: $this->ask('Enter email address'))));
         $emailValidator = Validator::make(['email' => $email], [
             'email' => ['required', 'string', 'email:rfc', 'max:255', 'unique:users,email'],
         ]);
@@ -53,7 +53,7 @@ class CreateAdminCommand extends Command
         }
 
         // 2. Username input and validation
-        $username = (string) ($this->option('username') ?: $this->ask('Enter username'));
+        $username = strtolower(trim((string) ($this->option('username') ?: $this->ask('Enter username'))));
         $userValidator = Validator::make(['username' => $username], [
             'username' => ['required', 'string', 'min:3', 'max:50', 'regex:/^[a-zA-Z0-9_]+$/', 'unique:users,username'],
         ]);
@@ -84,15 +84,16 @@ class CreateAdminCommand extends Command
         // Ensure role exists
         Role::firstOrCreate(['name' => $role, 'guard_name' => 'web']);
 
-        $user = User::create([
+        $user = new User([
             'first_name' => $firstName ?: 'Admin',
             'last_name' => $lastName ?: 'User',
             'username' => $username,
             'email' => $email,
             'password' => Hash::make($password),
-            'is_active' => true,
-            'is_verified' => true,
         ]);
+        $user->is_active = true;
+        $user->is_verified = true;
+        $user->save();
 
         $user->assignRole($role);
 

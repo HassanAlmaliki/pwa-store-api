@@ -197,7 +197,7 @@
     </ul>
 
     <ul class="toc-footer" id="last-updated">
-        <li>Last updated: November 16, 2026</li>
+        <li>Last updated: November 18, 2026</li>
     </ul>
 </div>
 
@@ -251,7 +251,7 @@
     \"email\": \"rowan.gulgowski@example.com\",
     \"password\": \"BNvYgxwmi\\/#iw\\/kX\",
     \"phone\": \"w\",
-    \"role\": \"user\"
+    \"role\": \"developer\"
 }"
 </code></pre></div>
 
@@ -273,7 +273,7 @@ let body = {
     "email": "rowan.gulgowski@example.com",
     "password": "BNvYgxwmi\/#iw\/kX",
     "phone": "w",
-    "role": "user"
+    "role": "developer"
 };
 
 fetch(url, {
@@ -368,7 +368,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                value="b"
                data-component="body">
     <br>
-<p>يجب ألا يتجاوز طول value 100 حرفاً. Example: <code>b</code></p>
+<p>Must match the regex /^[\p{L}\p{M}\s'.-]+$/u. يجب ألا يتجاوز طول value 100 حرفاً. Example: <code>b</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>last_name</code></b>&nbsp;&nbsp;
@@ -380,7 +380,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                value="n"
                data-component="body">
     <br>
-<p>يجب ألا يتجاوز طول value 100 حرفاً. Example: <code>n</code></p>
+<p>Must match the regex /^[\p{L}\p{M}\s'.-]+$/u. يجب ألا يتجاوز طول value 100 حرفاً. Example: <code>n</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>username</code></b>&nbsp;&nbsp;
@@ -416,7 +416,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                value="BNvYgxwmi/#iw/kX"
                data-component="body">
     <br>
-<p>يجب أن يتكون value من 8 أحرف على الأقل. Example: <code>BNvYgxwmi/#iw/kX</code></p>
+<p>يجب أن يتكون value من 8 أحرف على الأقل. يجب ألا يتجاوز طول value 72 حرفاً. Example: <code>BNvYgxwmi/#iw/kX</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>phone</code></b>&nbsp;&nbsp;
@@ -437,10 +437,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="role"                data-endpoint="POSTapi-v1-auth-register"
-               value="user"
+               value="developer"
                data-component="body">
     <br>
-<p>Example: <code>user</code></p>
+<p>Example: <code>developer</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>user</code></li> <li><code>developer</code></li></ul>
         </div>
@@ -463,8 +463,8 @@ Must be one of:
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"login\": \"architecto\",
-    \"password\": \"|]|{+-\"
+    \"login\": \"b\",
+    \"password\": \"]|{+-0pBNvYg\"
 }"
 </code></pre></div>
 
@@ -480,8 +480,8 @@ const headers = {
 };
 
 let body = {
-    "login": "architecto",
-    "password": "|]|{+-"
+    "login": "b",
+    "password": "]|{+-0pBNvYg"
 };
 
 fetch(url, {
@@ -573,10 +573,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="login"                data-endpoint="POSTapi-v1-auth-login"
-               value="architecto"
+               value="b"
                data-component="body">
     <br>
-<p>Example: <code>architecto</code></p>
+<p>يجب ألا يتجاوز طول value 255 حرفاً. Example: <code>b</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>password</code></b>&nbsp;&nbsp;
@@ -585,10 +585,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="password"                data-endpoint="POSTapi-v1-auth-login"
-               value="|]|{+-"
+               value="]|{+-0pBNvYg"
                data-component="body">
     <br>
-<p>Example: <code>|]|{+-</code></p>
+<p>يجب ألا يتجاوز طول value 255 حرفاً. Example: <code>]|{+-0pBNvYg</code></p>
         </div>
         </form>
 
@@ -860,9 +860,9 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --data "{
     \"search\": \"b\",
     \"category\": \"architecto\",
-    \"sort\": \"newest\",
+    \"sort\": \"top_rated\",
     \"per_page\": 22,
-    \"page\": 67
+    \"page\": 7
 }"
 </code></pre></div>
 
@@ -880,9 +880,9 @@ const headers = {
 let body = {
     "search": "b",
     "category": "architecto",
-    "sort": "newest",
+    "sort": "top_rated",
     "per_page": 22,
-    "page": 67
+    "page": 7
 };
 
 fetch(url, {
@@ -1030,10 +1030,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="sort"                data-endpoint="GETapi-v1-pwas"
-               value="newest"
+               value="top_rated"
                data-component="body">
     <br>
-<p>Example: <code>newest</code></p>
+<p>Example: <code>top_rated</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>newest</code></li> <li><code>popular</code></li> <li><code>top_rated</code></li></ul>
         </div>
@@ -1056,10 +1056,10 @@ Must be one of:
  &nbsp;
                 <input type="number" style="display: none"
                step="any"               name="page"                data-endpoint="GETapi-v1-pwas"
-               value="67"
+               value="7"
                data-component="body">
     <br>
-<p>Must be at least 1. Example: <code>67</code></p>
+<p>Must be at least 1. Must not be greater than 10000. Example: <code>7</code></p>
         </div>
         </form>
 
@@ -1229,7 +1229,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"sort\": \"newest\",
+    \"sort\": \"helpful\",
     \"per_page\": 1,
     \"page\": 22
 }"
@@ -1247,7 +1247,7 @@ const headers = {
 };
 
 let body = {
-    "sort": "newest",
+    "sort": "helpful",
     "per_page": 1,
     "page": 22
 };
@@ -1391,10 +1391,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="sort"                data-endpoint="GETapi-v1-pwas--slug--reviews"
-               value="newest"
+               value="helpful"
                data-component="body">
     <br>
-<p>Example: <code>newest</code></p>
+<p>Example: <code>helpful</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>newest</code></li> <li><code>helpful</code></li></ul>
         </div>
@@ -1420,7 +1420,7 @@ Must be one of:
                value="22"
                data-component="body">
     <br>
-<p>Must be at least 1. Example: <code>22</code></p>
+<p>Must be at least 1. Must not be greater than 10000. Example: <code>22</code></p>
         </div>
         </form>
 
@@ -1844,7 +1844,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                value="22"
                data-component="body">
     <br>
-<p>Must be at least 1. Example: <code>22</code></p>
+<p>Must be at least 1. Must not be greater than 10000. Example: <code>22</code></p>
         </div>
         </form>
 
@@ -2609,10 +2609,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"status\": \"pending\",
+    \"status\": \"draft\",
     \"search\": \"b\",
     \"per_page\": 22,
-    \"page\": 67
+    \"page\": 7
 }"
 </code></pre></div>
 
@@ -2628,10 +2628,10 @@ const headers = {
 };
 
 let body = {
-    "status": "pending",
+    "status": "draft",
     "search": "b",
     "per_page": 22,
-    "page": 67
+    "page": 7
 };
 
 fetch(url, {
@@ -2746,10 +2746,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="status"                data-endpoint="GETapi-v1-developer-pwas"
-               value="pending"
+               value="draft"
                data-component="body">
     <br>
-<p>Example: <code>pending</code></p>
+<p>Example: <code>draft</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>draft</code></li> <li><code>pending</code></li> <li><code>approved</code></li> <li><code>rejected</code></li></ul>
         </div>
@@ -2784,10 +2784,10 @@ Must be one of:
  &nbsp;
                 <input type="number" style="display: none"
                step="any"               name="page"                data-endpoint="GETapi-v1-developer-pwas"
-               value="67"
+               value="7"
                data-component="body">
     <br>
-<p>Must be at least 1. Example: <code>67</code></p>
+<p>Must be at least 1. Must not be greater than 10000. Example: <code>7</code></p>
         </div>
         </form>
 
@@ -2811,14 +2811,14 @@ Must be one of:
     \"name\": \"b\",
     \"category_id\": 16,
     \"short_description\": \"n\",
-    \"description\": \"Eius et animi quos velit et.\",
-    \"manifest_url\": \"http:\\/\\/www.ernser.org\\/harum-mollitia-modi-deserunt-aut-ab-provident-perspiciatis-quo.html\",
+    \"description\": \"Animi quos velit et fugiat.\",
+    \"manifest_url\": \"http:\\/\\/www.dach.com\\/mollitia-modi-deserunt-aut-ab-provident-perspiciatis-quo.html\",
     \"start_url\": \"http:\\/\\/swift.com\\/quidem-nostrum-qui-commodi-incidunt-iure-odit.html\",
     \"icon_url\": \"https:\\/\\/www.leuschke.info\\/nostrum-omnis-autem-et-consequatur-aut\",
     \"screenshots\": [
         \"z\"
     ],
-    \"version\": \"425.59.3\"
+    \"version\": \"s\"
 }"
 </code></pre></div>
 
@@ -2837,14 +2837,14 @@ let body = {
     "name": "b",
     "category_id": 16,
     "short_description": "n",
-    "description": "Eius et animi quos velit et.",
-    "manifest_url": "http:\/\/www.ernser.org\/harum-mollitia-modi-deserunt-aut-ab-provident-perspiciatis-quo.html",
+    "description": "Animi quos velit et fugiat.",
+    "manifest_url": "http:\/\/www.dach.com\/mollitia-modi-deserunt-aut-ab-provident-perspiciatis-quo.html",
     "start_url": "http:\/\/swift.com\/quidem-nostrum-qui-commodi-incidunt-iure-odit.html",
     "icon_url": "https:\/\/www.leuschke.info\/nostrum-omnis-autem-et-consequatur-aut",
     "screenshots": [
         "z"
     ],
-    "version": "425.59.3"
+    "version": "s"
 };
 
 fetch(url, {
@@ -2972,10 +2972,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="description"                data-endpoint="POSTapi-v1-developer-pwas"
-               value="Eius et animi quos velit et."
+               value="Animi quos velit et fugiat."
                data-component="body">
     <br>
-<p>Example: <code>Eius et animi quos velit et.</code></p>
+<p>Must not be greater than 5000 characters. Example: <code>Animi quos velit et fugiat.</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>manifest_url</code></b>&nbsp;&nbsp;
@@ -2984,10 +2984,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="manifest_url"                data-endpoint="POSTapi-v1-developer-pwas"
-               value="http://www.ernser.org/harum-mollitia-modi-deserunt-aut-ab-provident-perspiciatis-quo.html"
+               value="http://www.dach.com/mollitia-modi-deserunt-aut-ab-provident-perspiciatis-quo.html"
                data-component="body">
     <br>
-<p>Must be a valid URL. Must start with one of <code>https://</code> Must not be greater than 500 characters. Example: <code>http://www.ernser.org/harum-mollitia-modi-deserunt-aut-ab-provident-perspiciatis-quo.html</code></p>
+<p>Must be a valid URL. Must start with one of <code>https://</code> Must not be greater than 500 characters. Example: <code>http://www.dach.com/mollitia-modi-deserunt-aut-ab-provident-perspiciatis-quo.html</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>start_url</code></b>&nbsp;&nbsp;
@@ -3034,10 +3034,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="version"                data-endpoint="POSTapi-v1-developer-pwas"
-               value="425.59.3"
+               value="s"
                data-component="body">
     <br>
-<p>Must match the regex /^\d+.\d+.\d+$/. Example: <code>425.59.3</code></p>
+<p>Must match the regex /^\d{1,4}.\d{1,4}.\d{1,4}$/. Must not be greater than 30 characters. Example: <code>s</code></p>
         </div>
         </form>
 
@@ -3061,14 +3061,14 @@ You can check the Dev Tools console for debugging information.</code></pre>
     \"name\": \"b\",
     \"category_id\": 16,
     \"short_description\": \"n\",
-    \"description\": \"Eius et animi quos velit et.\",
-    \"manifest_url\": \"http:\\/\\/www.ernser.org\\/harum-mollitia-modi-deserunt-aut-ab-provident-perspiciatis-quo.html\",
+    \"description\": \"Animi quos velit et fugiat.\",
+    \"manifest_url\": \"http:\\/\\/www.dach.com\\/mollitia-modi-deserunt-aut-ab-provident-perspiciatis-quo.html\",
     \"start_url\": \"http:\\/\\/swift.com\\/quidem-nostrum-qui-commodi-incidunt-iure-odit.html\",
     \"icon_url\": \"https:\\/\\/www.leuschke.info\\/nostrum-omnis-autem-et-consequatur-aut\",
     \"screenshots\": [
         \"z\"
     ],
-    \"version\": \"425.59.3\"
+    \"version\": \"s\"
 }"
 </code></pre></div>
 
@@ -3087,14 +3087,14 @@ let body = {
     "name": "b",
     "category_id": 16,
     "short_description": "n",
-    "description": "Eius et animi quos velit et.",
-    "manifest_url": "http:\/\/www.ernser.org\/harum-mollitia-modi-deserunt-aut-ab-provident-perspiciatis-quo.html",
+    "description": "Animi quos velit et fugiat.",
+    "manifest_url": "http:\/\/www.dach.com\/mollitia-modi-deserunt-aut-ab-provident-perspiciatis-quo.html",
     "start_url": "http:\/\/swift.com\/quidem-nostrum-qui-commodi-incidunt-iure-odit.html",
     "icon_url": "https:\/\/www.leuschke.info\/nostrum-omnis-autem-et-consequatur-aut",
     "screenshots": [
         "z"
     ],
-    "version": "425.59.3"
+    "version": "s"
 };
 
 fetch(url, {
@@ -3239,10 +3239,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="description"                data-endpoint="PUTapi-v1-developer-pwas--id-"
-               value="Eius et animi quos velit et."
+               value="Animi quos velit et fugiat."
                data-component="body">
     <br>
-<p>Example: <code>Eius et animi quos velit et.</code></p>
+<p>Must not be greater than 5000 characters. Example: <code>Animi quos velit et fugiat.</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>manifest_url</code></b>&nbsp;&nbsp;
@@ -3251,10 +3251,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="manifest_url"                data-endpoint="PUTapi-v1-developer-pwas--id-"
-               value="http://www.ernser.org/harum-mollitia-modi-deserunt-aut-ab-provident-perspiciatis-quo.html"
+               value="http://www.dach.com/mollitia-modi-deserunt-aut-ab-provident-perspiciatis-quo.html"
                data-component="body">
     <br>
-<p>Must be a valid URL. Must start with one of <code>https://</code> Must not be greater than 500 characters. Example: <code>http://www.ernser.org/harum-mollitia-modi-deserunt-aut-ab-provident-perspiciatis-quo.html</code></p>
+<p>Must be a valid URL. Must start with one of <code>https://</code> Must not be greater than 500 characters. Example: <code>http://www.dach.com/mollitia-modi-deserunt-aut-ab-provident-perspiciatis-quo.html</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>start_url</code></b>&nbsp;&nbsp;
@@ -3301,10 +3301,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="version"                data-endpoint="PUTapi-v1-developer-pwas--id-"
-               value="425.59.3"
+               value="s"
                data-component="body">
     <br>
-<p>Must match the regex /^\d+.\d+.\d+$/. Example: <code>425.59.3</code></p>
+<p>Must match the regex /^\d{1,4}.\d{1,4}.\d{1,4}$/. Must not be greater than 30 characters. Example: <code>s</code></p>
         </div>
         </form>
 
@@ -3455,7 +3455,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --data "{
     \"search\": \"b\",
     \"per_page\": 22,
-    \"page\": 67
+    \"page\": 7
 }"
 </code></pre></div>
 
@@ -3473,7 +3473,7 @@ const headers = {
 let body = {
     "search": "b",
     "per_page": 22,
-    "page": 67
+    "page": 7
 };
 
 fetch(url, {
@@ -3612,10 +3612,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="number" style="display: none"
                step="any"               name="page"                data-endpoint="GETapi-v1-moderator-pwas-pending"
-               value="67"
+               value="7"
                data-component="body">
     <br>
-<p>Must be at least 1. Example: <code>67</code></p>
+<p>Must be at least 1. Must not be greater than 10000. Example: <code>7</code></p>
         </div>
         </form>
 
@@ -3657,7 +3657,7 @@ fetch(url, {
 
 <span id="example-responses-GETapi-v1-moderator-pwas--id-">
             <blockquote>
-            <p>Example response (401):</p>
+            <p>Example response (404):</p>
         </blockquote>
                 <details class="annotation">
             <summary style="cursor: pointer;">
@@ -3665,7 +3665,6 @@ fetch(url, {
             </summary>
             <pre><code class="language-http">cache-control: no-cache, private
 content-type: application/json
-content-language: en
 x-content-type-options: nosniff
 x-frame-options: DENY
 referrer-policy: no-referrer
@@ -3674,7 +3673,7 @@ access-control-allow-origin: *
 
 <code class="language-json" style="max-height: 300px;">{
     &quot;success&quot;: false,
-    &quot;message&quot;: &quot;Authentication is required to access this resource.&quot;,
+    &quot;message&quot;: &quot;The requested resource was not found.&quot;,
     &quot;data&quot;: null,
     &quot;errors&quot;: null
 }</code>

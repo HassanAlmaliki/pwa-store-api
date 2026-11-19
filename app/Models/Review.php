@@ -19,8 +19,6 @@ class Review extends Model
         'title',
         'content',
         'rating',
-        'helpful_count',
-        'is_approved',
     ];
 
     protected function casts(): array

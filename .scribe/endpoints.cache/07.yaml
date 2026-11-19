@@ -55,9 +55,9 @@ endpoints:
       page:
         custom: []
         name: page
-        description: 'Must be at least 1.'
+        description: 'Must be at least 1. Must not be greater than 10000.'
         required: false
-        example: 67
+        example: 7
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -66,7 +66,7 @@ endpoints:
     cleanBodyParameters:
       search: b
       per_page: 22
-      page: 67
+      page: 7
     fileParameters: []
     responses:
       -
@@ -129,12 +129,11 @@ endpoints:
     responses:
       -
         custom: []
-        status: 401
-        content: '{"success":false,"message":"Authentication is required to access this resource.","data":null,"errors":null}'
+        status: 404
+        content: '{"success":false,"message":"The requested resource was not found.","data":null,"errors":null}'
         headers:
           cache-control: 'no-cache, private'
           content-type: application/json
-          content-language: en
           x-content-type-options: nosniff
           x-frame-options: DENY
           referrer-policy: no-referrer

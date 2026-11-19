@@ -35,7 +35,7 @@ endpoints:
         name: status
         description: ''
         required: false
-        example: pending
+        example: draft
         type: string
         enumValues:
           - draft
@@ -70,19 +70,19 @@ endpoints:
       page:
         custom: []
         name: page
-        description: 'Must be at least 1.'
+        description: 'Must be at least 1. Must not be greater than 10000.'
         required: false
-        example: 67
+        example: 7
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      status: pending
+      status: draft
       search: b
       per_page: 22
-      page: 67
+      page: 7
     fileParameters: []
     responses:
       -
@@ -164,9 +164,9 @@ endpoints:
       description:
         custom: []
         name: description
-        description: ''
+        description: 'Must not be greater than 5000 characters.'
         required: false
-        example: 'Eius et animi quos velit et.'
+        example: 'Animi quos velit et fugiat.'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -177,7 +177,7 @@ endpoints:
         name: manifest_url
         description: 'Must be a valid URL. Must start with one of <code>https://</code> Must not be greater than 500 characters.'
         required: true
-        example: 'http://www.ernser.org/harum-mollitia-modi-deserunt-aut-ab-provident-perspiciatis-quo.html'
+        example: 'http://www.dach.com/mollitia-modi-deserunt-aut-ab-provident-perspiciatis-quo.html'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -220,9 +220,9 @@ endpoints:
       version:
         custom: []
         name: version
-        description: 'Must match the regex /^\d+\.\d+\.\d+$/.'
+        description: 'Must match the regex /^\d{1,4}\.\d{1,4}\.\d{1,4}$/. Must not be greater than 30 characters.'
         required: false
-        example: 425.59.3
+        example: s
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -232,13 +232,13 @@ endpoints:
       name: b
       category_id: 16
       short_description: 'n'
-      description: 'Eius et animi quos velit et.'
-      manifest_url: 'http://www.ernser.org/harum-mollitia-modi-deserunt-aut-ab-provident-perspiciatis-quo.html'
+      description: 'Animi quos velit et fugiat.'
+      manifest_url: 'http://www.dach.com/mollitia-modi-deserunt-aut-ab-provident-perspiciatis-quo.html'
       start_url: 'http://swift.com/quidem-nostrum-qui-commodi-incidunt-iure-odit.html'
       icon_url: 'https://www.leuschke.info/nostrum-omnis-autem-et-consequatur-aut'
       screenshots:
         - z
-      version: 425.59.3
+      version: s
     fileParameters: []
     responses: []
     responseFields: []
@@ -320,9 +320,9 @@ endpoints:
       description:
         custom: []
         name: description
-        description: ''
+        description: 'Must not be greater than 5000 characters.'
         required: false
-        example: 'Eius et animi quos velit et.'
+        example: 'Animi quos velit et fugiat.'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -333,7 +333,7 @@ endpoints:
         name: manifest_url
         description: 'Must be a valid URL. Must start with one of <code>https://</code> Must not be greater than 500 characters.'
         required: false
-        example: 'http://www.ernser.org/harum-mollitia-modi-deserunt-aut-ab-provident-perspiciatis-quo.html'
+        example: 'http://www.dach.com/mollitia-modi-deserunt-aut-ab-provident-perspiciatis-quo.html'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -376,9 +376,9 @@ endpoints:
       version:
         custom: []
         name: version
-        description: 'Must match the regex /^\d+\.\d+\.\d+$/.'
+        description: 'Must match the regex /^\d{1,4}\.\d{1,4}\.\d{1,4}$/. Must not be greater than 30 characters.'
         required: false
-        example: 425.59.3
+        example: s
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -388,13 +388,13 @@ endpoints:
       name: b
       category_id: 16
       short_description: 'n'
-      description: 'Eius et animi quos velit et.'
-      manifest_url: 'http://www.ernser.org/harum-mollitia-modi-deserunt-aut-ab-provident-perspiciatis-quo.html'
+      description: 'Animi quos velit et fugiat.'
+      manifest_url: 'http://www.dach.com/mollitia-modi-deserunt-aut-ab-provident-perspiciatis-quo.html'
       start_url: 'http://swift.com/quidem-nostrum-qui-commodi-incidunt-iure-odit.html'
       icon_url: 'https://www.leuschke.info/nostrum-omnis-autem-et-consequatur-aut'
       screenshots:
         - z
-      version: 425.59.3
+      version: s
     fileParameters: []
     responses: []
     responseFields: []

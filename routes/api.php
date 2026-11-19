@@ -10,6 +10,8 @@ use App\Http\Controllers\Api\V1\PwaController;
 use App\Http\Controllers\Api\V1\ReviewController;
 use Illuminate\Support\Facades\Route;
 
+Route::pattern('id', '[0-9]{1,18}');
+
 Route::prefix('v1')->middleware('throttle:api')->group(function (): void {
     // Auth routes
     Route::prefix('auth')->group(function (): void {

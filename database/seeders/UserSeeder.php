@@ -16,6 +16,8 @@ class UserSeeder extends Seeder
             return;
         }
 
+        User::unguard();
+
         $defaultPassword = env('SEEDER_DEFAULT_PASSWORD', 'Password123!');
         $hashedPassword = static::$hashedPassword ??= Hash::make($defaultPassword);
 
@@ -126,5 +128,7 @@ class UserSeeder extends Seeder
             );
             $user->syncRoles(['user']);
         }
+
+        User::reguard();
     }
 }
