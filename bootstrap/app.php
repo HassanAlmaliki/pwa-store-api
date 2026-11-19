@@ -40,10 +40,14 @@ $app = Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        $exceptions->report(function (Throwable $e): void {
+        $exceptions->report(function (Throwable $e): ?bool {
             if (env('VERCEL')) {
                 error_log(sprintf('[ERROR] %s: %s (%s:%d)', $e::class, $e->getMessage(), $e->getFile(), $e->getLine()));
+
+                return false;
             }
+
+            return null;
         });
 
         $exceptions->shouldRenderJsonWhen(
