@@ -5,7 +5,7 @@
             "key": "baseUrl",
             "type": "string",
             "name": "string",
-            "value": "http:\/\/localhost:8000"
+            "value": "https:\/\/pwa-store-api.vercel.app"
         }
     ],
     "info": {
@@ -412,7 +412,7 @@
                                 }
                             ],
                             "code": 200,
-                            "body": "{\"success\":true,\"message\":\"Operation completed successfully.\",\"data\":[],\"meta\":{\"current_page\":22,\"per_page\":1,\"total\":3,\"last_page\":3},\"links\":{\"first\":\"http:\\\/\\\/localhost:8000\\\/api\\\/v1\\\/pwas\\\/salati-qibla\\\/reviews?page=1\",\"last\":\"http:\\\/\\\/localhost:8000\\\/api\\\/v1\\\/pwas\\\/salati-qibla\\\/reviews?page=3\",\"prev\":\"http:\\\/\\\/localhost:8000\\\/api\\\/v1\\\/pwas\\\/salati-qibla\\\/reviews?page=21\",\"next\":null},\"errors\":null}",
+                            "body": "{\"success\":true,\"message\":\"Operation completed successfully.\",\"data\":[],\"meta\":{\"current_page\":22,\"per_page\":1,\"total\":3,\"last_page\":3},\"links\":{\"first\":\"https:\\\/\\\/pwa-store-api.vercel.app\\\/api\\\/v1\\\/pwas\\\/salati-qibla\\\/reviews?page=1\",\"last\":\"https:\\\/\\\/pwa-store-api.vercel.app\\\/api\\\/v1\\\/pwas\\\/salati-qibla\\\/reviews?page=3\",\"prev\":\"https:\\\/\\\/pwa-store-api.vercel.app\\\/api\\\/v1\\\/pwas\\\/salati-qibla\\\/reviews?page=21\",\"next\":null},\"errors\":null}",
                             "name": ""
                         }
                     ]

@@ -26,7 +26,7 @@
             </style>
 
     <script>
-        var tryItOutBaseUrl = "http://localhost:8000";
+        var tryItOutBaseUrl = "https://pwa-store-api.vercel.app";
         var useCsrf = Boolean();
         var csrfUrl = "/sanctum/csrf-cookie";
     </script>
@@ -207,7 +207,7 @@
         <h1 id="introduction">Introduction</h1>
 <p>واجهة برمجة تطبيقات متجر تطبيقات الويب التقدمية (PWA Store) - النسخة v1. توفر واجهات RESTful متكاملة للمصادقة وتصفح التطبيقات والتصنيفات وتثبيت التطبيقات وإدارتها والمراجعات ولوحة تحكم المطورين وبوابة الإشراف والمراجعة.</p>
 <aside>
-    <strong>Base URL</strong>: <code>http://localhost:8000</code>
+    <strong>Base URL</strong>: <code>https://pwa-store-api.vercel.app</code>
 </aside>
 <p>مرحباً بك في التوثيق الرسمي لواجهة برمجة تطبيقات <strong>PWA Store</strong>.
 جميع الاستجابات تتبع نسقاً موحداً:</p>
@@ -241,7 +241,7 @@
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/auth/register" \
+    "https://pwa-store-api.vercel.app/api/v1/auth/register" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
@@ -258,7 +258,7 @@
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/auth/register"
+    "https://pwa-store-api.vercel.app/api/v1/auth/register"
 );
 
 const headers = {
@@ -459,7 +459,7 @@ Must be one of:
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/auth/login" \
+    "https://pwa-store-api.vercel.app/api/v1/auth/login" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
@@ -471,7 +471,7 @@ Must be one of:
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/auth/login"
+    "https://pwa-store-api.vercel.app/api/v1/auth/login"
 );
 
 const headers = {
@@ -605,14 +605,14 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/auth/me" \
+    --get "https://pwa-store-api.vercel.app/api/v1/auth/me" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/auth/me"
+    "https://pwa-store-api.vercel.app/api/v1/auth/me"
 );
 
 const headers = {
@@ -739,14 +739,14 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/auth/logout" \
+    "https://pwa-store-api.vercel.app/api/v1/auth/logout" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/auth/logout"
+    "https://pwa-store-api.vercel.app/api/v1/auth/logout"
 );
 
 const headers = {
@@ -854,7 +854,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/pwas" \
+    --get "https://pwa-store-api.vercel.app/api/v1/pwas" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
@@ -869,7 +869,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/pwas"
+    "https://pwa-store-api.vercel.app/api/v1/pwas"
 );
 
 const headers = {
@@ -1076,14 +1076,14 @@ Must be one of:
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/pwas/architecto" \
+    --get "https://pwa-store-api.vercel.app/api/v1/pwas/architecto" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/pwas/architecto"
+    "https://pwa-store-api.vercel.app/api/v1/pwas/architecto"
 );
 
 const headers = {
@@ -1225,7 +1225,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/pwas/salati-qibla/reviews" \
+    --get "https://pwa-store-api.vercel.app/api/v1/pwas/salati-qibla/reviews" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
@@ -1238,7 +1238,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/pwas/salati-qibla/reviews"
+    "https://pwa-store-api.vercel.app/api/v1/pwas/salati-qibla/reviews"
 );
 
 const headers = {
@@ -1290,9 +1290,9 @@ access-control-allow-origin: *
         &quot;last_page&quot;: 3
     },
     &quot;links&quot;: {
-        &quot;first&quot;: &quot;http://localhost:8000/api/v1/pwas/salati-qibla/reviews?page=1&quot;,
-        &quot;last&quot;: &quot;http://localhost:8000/api/v1/pwas/salati-qibla/reviews?page=3&quot;,
-        &quot;prev&quot;: &quot;http://localhost:8000/api/v1/pwas/salati-qibla/reviews?page=21&quot;,
+        &quot;first&quot;: &quot;https://pwa-store-api.vercel.app/api/v1/pwas/salati-qibla/reviews?page=1&quot;,
+        &quot;last&quot;: &quot;https://pwa-store-api.vercel.app/api/v1/pwas/salati-qibla/reviews?page=3&quot;,
+        &quot;prev&quot;: &quot;https://pwa-store-api.vercel.app/api/v1/pwas/salati-qibla/reviews?page=21&quot;,
         &quot;next&quot;: null
     },
     &quot;errors&quot;: null
@@ -1441,14 +1441,14 @@ Must be one of:
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/categories" \
+    --get "https://pwa-store-api.vercel.app/api/v1/categories" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/categories"
+    "https://pwa-store-api.vercel.app/api/v1/categories"
 );
 
 const headers = {
@@ -1692,7 +1692,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/me/installations" \
+    --get "https://pwa-store-api.vercel.app/api/v1/me/installations" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
@@ -1704,7 +1704,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/me/installations"
+    "https://pwa-store-api.vercel.app/api/v1/me/installations"
 );
 
 const headers = {
@@ -1861,14 +1861,14 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/pwas/salati-qibla/install" \
+    "https://pwa-store-api.vercel.app/api/v1/pwas/salati-qibla/install" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/pwas/salati-qibla/install"
+    "https://pwa-store-api.vercel.app/api/v1/pwas/salati-qibla/install"
 );
 
 const headers = {
@@ -1989,7 +1989,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/pwas/salati-qibla/reviews" \
+    "https://pwa-store-api.vercel.app/api/v1/pwas/salati-qibla/reviews" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
@@ -2002,7 +2002,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/pwas/salati-qibla/reviews"
+    "https://pwa-store-api.vercel.app/api/v1/pwas/salati-qibla/reviews"
 );
 
 const headers = {
@@ -2162,7 +2162,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PUT \
-    "http://localhost:8000/api/v1/reviews/1" \
+    "https://pwa-store-api.vercel.app/api/v1/reviews/1" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
@@ -2175,7 +2175,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/reviews/1"
+    "https://pwa-store-api.vercel.app/api/v1/reviews/1"
 );
 
 const headers = {
@@ -2339,14 +2339,14 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request DELETE \
-    "http://localhost:8000/api/v1/reviews/1" \
+    "https://pwa-store-api.vercel.app/api/v1/reviews/1" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/reviews/1"
+    "https://pwa-store-api.vercel.app/api/v1/reviews/1"
 );
 
 const headers = {
@@ -2467,14 +2467,14 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/developer/dashboard" \
+    --get "https://pwa-store-api.vercel.app/api/v1/developer/dashboard" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/developer/dashboard"
+    "https://pwa-store-api.vercel.app/api/v1/developer/dashboard"
 );
 
 const headers = {
@@ -2605,7 +2605,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/developer/pwas" \
+    --get "https://pwa-store-api.vercel.app/api/v1/developer/pwas" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
@@ -2619,7 +2619,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/developer/pwas"
+    "https://pwa-store-api.vercel.app/api/v1/developer/pwas"
 );
 
 const headers = {
@@ -2804,7 +2804,7 @@ Must be one of:
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/developer/pwas" \
+    "https://pwa-store-api.vercel.app/api/v1/developer/pwas" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
@@ -2825,7 +2825,7 @@ Must be one of:
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/developer/pwas"
+    "https://pwa-store-api.vercel.app/api/v1/developer/pwas"
 );
 
 const headers = {
@@ -3054,7 +3054,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PUT \
-    "http://localhost:8000/api/v1/developer/pwas/salati-qibla" \
+    "https://pwa-store-api.vercel.app/api/v1/developer/pwas/salati-qibla" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
@@ -3075,7 +3075,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/developer/pwas/salati-qibla"
+    "https://pwa-store-api.vercel.app/api/v1/developer/pwas/salati-qibla"
 );
 
 const headers = {
@@ -3321,14 +3321,14 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/developer/pwas/salati-qibla/resubmit" \
+    "https://pwa-store-api.vercel.app/api/v1/developer/pwas/salati-qibla/resubmit" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/developer/pwas/salati-qibla/resubmit"
+    "https://pwa-store-api.vercel.app/api/v1/developer/pwas/salati-qibla/resubmit"
 );
 
 const headers = {
@@ -3449,7 +3449,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/moderator/pwas/pending" \
+    --get "https://pwa-store-api.vercel.app/api/v1/moderator/pwas/pending" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
@@ -3462,7 +3462,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/moderator/pwas/pending"
+    "https://pwa-store-api.vercel.app/api/v1/moderator/pwas/pending"
 );
 
 const headers = {
@@ -3632,14 +3632,14 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/moderator/pwas/salati-qibla" \
+    --get "https://pwa-store-api.vercel.app/api/v1/moderator/pwas/salati-qibla" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/moderator/pwas/salati-qibla"
+    "https://pwa-store-api.vercel.app/api/v1/moderator/pwas/salati-qibla"
 );
 
 const headers = {
@@ -3778,14 +3778,14 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/moderator/pwas/salati-qibla/approve" \
+    "https://pwa-store-api.vercel.app/api/v1/moderator/pwas/salati-qibla/approve" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/moderator/pwas/salati-qibla/approve"
+    "https://pwa-store-api.vercel.app/api/v1/moderator/pwas/salati-qibla/approve"
 );
 
 const headers = {
@@ -3902,7 +3902,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/moderator/pwas/salati-qibla/reject" \
+    "https://pwa-store-api.vercel.app/api/v1/moderator/pwas/salati-qibla/reject" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
@@ -3913,7 +3913,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/moderator/pwas/salati-qibla/reject"
+    "https://pwa-store-api.vercel.app/api/v1/moderator/pwas/salati-qibla/reject"
 );
 
 const headers = {
