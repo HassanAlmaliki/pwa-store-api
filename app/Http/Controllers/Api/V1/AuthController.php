@@ -105,4 +105,49 @@ class AuthController extends Controller
             __('messages.logged_out_successfully')
         );
     }
+
+    /**
+     * Upgrade an existing user to developer role.
+     */
+    public function becomeDeveloper(Request $request): JsonResponse
+    {
+        /** @var User $user */
+        $user = $request->user();
+
+        if (! $user->hasRole('developer') && ! $user->hasRole('admin')) {
+            $user->assignRole('developer');
+        }
+
+        return $this->successResponse(
+            new UserResource($user->fresh(['roles', 'permissions'])),
+            'تهانينا! تمت ترقية حسابك إلى حساب مطور بنجاح. يمكنك الآن إضافة تطبيقاتك وإدارتها.'
+        );
+    }
+
+    /**
+     * Update authenticated user profile fields.
+     */
+    public function updateProfile(Request $request): JsonResponse
+    {
+        /** @var User $user */
+        $user = $request->user();
+
+        $validated = $request->validate([
+            'first_name' => ['sometimes', 'required', 'string', 'max:100'],
+            'last_name' => ['sometimes', 'required', 'string', 'max:100'],
+            'phone' => ['sometimes', 'nullable', 'string', 'max:30'],
+            'bio' => ['sometimes', 'nullable', 'string', 'max:1000'],
+            'avatar_url' => ['sometimes', 'nullable', 'url', 'starts_with:https://', 'max:500'],
+            'country' => ['sometimes', 'nullable', 'string', 'max:100'],
+            'city' => ['sometimes', 'nullable', 'string', 'max:100'],
+        ]);
+
+        $user->fill($validated);
+        $user->save();
+
+        return $this->successResponse(
+            new UserResource($user->fresh(['roles', 'permissions'])),
+            'تم تحديث الملف الشخصي بنجاح'
+        );
+    }
 }

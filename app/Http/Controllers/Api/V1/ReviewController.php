@@ -53,4 +53,32 @@ class ReviewController extends Controller
 
         return $this->successResponse(null, __('messages.review_deleted_successfully'));
     }
+
+    /**
+     * Report an abusive or inappropriate review.
+     */
+    public function report(Request $request, int $id): JsonResponse
+    {
+        $request->validate([
+            'reason' => ['required', 'string', 'max:255'],
+            'details' => ['nullable', 'string', 'max:1000'],
+        ]);
+
+        $review = \App\Models\Review::find($id);
+        if (! $review) {
+            throw new \Symfony\Component\HttpKernel\Exception\NotFoundHttpException(__('messages.not_found'));
+        }
+
+        \App\Models\ReviewReport::create([
+            'review_id' => $review->id,
+            'user_id' => $request->user()?->id,
+            'reason' => $request->input('reason'),
+            'details' => $request->input('details'),
+            'status' => 'pending',
+        ]);
+
+        \Illuminate\Support\Facades\Log::info("Review ID {$id} reported by user " . ($request->user()?->id ?? 'anonymous') . ": " . $request->input('reason'));
+
+        return $this->successResponse(null, 'تم استلام بلاغك بنجاح، وسيقوم فريق الإشراف بمراجعة هذا المحتوى.');
+    }
 }

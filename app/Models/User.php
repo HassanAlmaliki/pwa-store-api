@@ -79,4 +79,20 @@ class User extends Authenticatable
             ->withPivot('installed_at')
             ->withTimestamps();
     }
+
+    public function favorites(): HasMany
+    {
+        return $this->hasMany(Favorite::class);
+    }
+
+    public function favoritePwas(): BelongsToMany
+    {
+        return $this->belongsToMany(Pwa::class, 'favorites')
+            ->withTimestamps();
+    }
+
+    public function notifications(): HasMany
+    {
+        return $this->hasMany(Notification::class);
+    }
 }

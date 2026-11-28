@@ -23,28 +23,40 @@ class CategoryService
      */
     public function getActiveCategoriesTree(): Collection
     {
-        return Cache::remember(Category::CACHE_KEY, self::CACHE_TTL_SECONDS, function (): Collection {
-            return Category::active()
-                ->whereNull('parent_id')
-                ->select(['id', 'name', 'name_ar', 'slug', 'description', 'icon_url', 'sort_order'])
-                ->withCount(['pwas' => function ($query): void {
-                    $query->published();
-                }])
-                ->with([
-                    'children' => function ($query): void {
-                        $query->active()
-                            ->select(['id', 'parent_id', 'name', 'name_ar', 'slug', 'description', 'icon_url', 'sort_order'])
-                            ->withCount(['pwas' => function ($subQuery): void {
-                                $subQuery->published();
-                            }])
-                            ->orderBy('sort_order')
-                            ->orderBy('id');
-                    },
-                ])
-                ->orderBy('sort_order')
-                ->orderBy('id')
-                ->get();
-        });
+        try {
+            return Cache::remember(Category::CACHE_KEY, self::CACHE_TTL_SECONDS, function (): Collection {
+                return $this->fetchCategoriesTree();
+            });
+        } catch (\Throwable) {
+            return $this->fetchCategoriesTree();
+        }
+    }
+
+    /**
+     * Query the active categories tree with published PWAs count directly from database.
+     */
+    public function fetchCategoriesTree(): Collection
+    {
+        return Category::active()
+            ->whereNull('parent_id')
+            ->select(['id', 'name', 'name_ar', 'slug', 'description', 'icon_url', 'sort_order'])
+            ->withCount(['pwas' => function ($query): void {
+                $query->published();
+            }])
+            ->with([
+                'children' => function ($query): void {
+                    $query->active()
+                        ->select(['id', 'parent_id', 'name', 'name_ar', 'slug', 'description', 'icon_url', 'sort_order'])
+                        ->withCount(['pwas' => function ($subQuery): void {
+                            $subQuery->published();
+                        }])
+                        ->orderBy('sort_order')
+                        ->orderBy('id');
+                },
+            ])
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
     }
 
     /**

@@ -55,6 +55,10 @@ class DeveloperPwaUpdateRequest extends FormRequest
             'screenshots' => ['sometimes', 'nullable', 'array', 'max:8'],
             'screenshots.*' => ['required', 'url', 'starts_with:https://', 'max:500', new SafePublicUrl],
             'version' => ['sometimes', 'nullable', 'string', 'regex:/^\d{1,4}\.\d{1,4}\.\d{1,4}$/', 'max:30'],
+            'pricing_type' => ['sometimes', 'nullable', 'string', 'in:free,paid,freemium'],
+            'price' => ['sometimes', 'nullable', 'numeric', 'min:0', 'max:9999.99'],
+            'privacy_policy_url' => ['sometimes', 'nullable', 'url', 'starts_with:https://', 'max:500', new SafePublicUrl],
+            'compatibility' => ['sometimes', 'nullable', 'array'],
         ];
     }
 
@@ -74,6 +78,10 @@ class DeveloperPwaUpdateRequest extends FormRequest
                 'icon_url',
                 'screenshots',
                 'version',
+                'pricing_type',
+                'price',
+                'privacy_policy_url',
+                'compatibility',
             ];
 
             $hasValidField = false;
