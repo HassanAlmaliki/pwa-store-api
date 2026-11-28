@@ -54,6 +54,10 @@ class DeveloperPwaStoreRequest extends FormRequest
             'screenshots' => ['nullable', 'array', 'max:8'],
             'screenshots.*' => ['required', 'url', 'starts_with:https://', 'max:500', new SafePublicUrl],
             'version' => ['nullable', 'string', 'regex:/^\d{1,4}\.\d{1,4}\.\d{1,4}$/', 'max:30'],
+            'pricing_type' => ['nullable', 'string', 'in:free,paid,freemium'],
+            'price' => ['nullable', 'numeric', 'min:0', 'max:9999.99'],
+            'privacy_policy_url' => ['nullable', 'url', 'starts_with:https://', 'max:500', new SafePublicUrl],
+            'compatibility' => ['nullable', 'array'],
         ];
     }
 }

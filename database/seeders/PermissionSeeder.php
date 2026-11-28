@@ -31,42 +31,46 @@ class PermissionSeeder extends Seeder
             'pwas.view-pending',
         ];
 
-        foreach ($permissions as $permissionName) {
-            Permission::firstOrCreate([
-                'name' => $permissionName,
-                'guard_name' => 'web',
+        $guards = ['web', 'sanctum'];
+
+        foreach ($guards as $guard) {
+            foreach ($permissions as $permissionName) {
+                Permission::firstOrCreate([
+                    'name' => $permissionName,
+                    'guard_name' => $guard,
+                ]);
+            }
+
+            // Assign to User role
+            $userRole = Role::firstOrCreate(['name' => 'user', 'guard_name' => $guard]);
+            $userPermissions = [
+                'pwas.install',
+                'reviews.create',
+                'reviews.update-own',
+                'reviews.delete-own',
+            ];
+            $userRole->syncPermissions($userPermissions);
+
+            // Assign to Developer role
+            $developerRole = Role::firstOrCreate(['name' => 'developer', 'guard_name' => $guard]);
+            $developerPermissions = array_merge($userPermissions, [
+                'pwas.submit',
+                'pwas.update-own',
+                'developer.dashboard',
             ]);
+            $developerRole->syncPermissions($developerPermissions);
+
+            // Assign to Moderator role
+            $moderatorRole = Role::firstOrCreate(['name' => 'moderator', 'guard_name' => $guard]);
+            $moderatorPermissions = [
+                'pwas.review',
+                'pwas.view-pending',
+            ];
+            $moderatorRole->syncPermissions($moderatorPermissions);
+
+            // Assign to Admin role (all permissions)
+            $adminRole = Role::firstOrCreate(['name' => 'admin', 'guard_name' => $guard]);
+            $adminRole->syncPermissions(Permission::where('guard_name', $guard)->get());
         }
-
-        // Assign to User role
-        $userRole = Role::firstOrCreate(['name' => 'user', 'guard_name' => 'web']);
-        $userPermissions = [
-            'pwas.install',
-            'reviews.create',
-            'reviews.update-own',
-            'reviews.delete-own',
-        ];
-        $userRole->syncPermissions($userPermissions);
-
-        // Assign to Developer role
-        $developerRole = Role::firstOrCreate(['name' => 'developer', 'guard_name' => 'web']);
-        $developerPermissions = array_merge($userPermissions, [
-            'pwas.submit',
-            'pwas.update-own',
-            'developer.dashboard',
-        ]);
-        $developerRole->syncPermissions($developerPermissions);
-
-        // Assign to Moderator role
-        $moderatorRole = Role::firstOrCreate(['name' => 'moderator', 'guard_name' => 'web']);
-        $moderatorPermissions = [
-            'pwas.review',
-            'pwas.view-pending',
-        ];
-        $moderatorRole->syncPermissions($moderatorPermissions);
-
-        // Assign to Admin role (all permissions)
-        $adminRole = Role::firstOrCreate(['name' => 'admin', 'guard_name' => 'web']);
-        $adminRole->syncPermissions(Permission::all());
     }
 }

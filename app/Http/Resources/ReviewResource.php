@@ -26,6 +26,7 @@ class ReviewResource extends JsonResource
             'helpful_count' => (int) $this->helpful_count,
             'created_at' => $this->created_at?->toIso8601String(),
             'reviewer' => $this->whenLoaded('user', fn () => [
+                'id' => $this->user->id,
                 'first_name' => $this->user->first_name,
                 'username' => $this->user->username,
                 'avatar_url' => $this->user->avatar_url,

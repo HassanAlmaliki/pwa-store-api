@@ -37,6 +37,11 @@ class Pwa extends Model
         'icon_url',
         'screenshots',
         'version',
+        'pricing_type',
+        'price',
+        'privacy_policy_url',
+        'is_verified',
+        'compatibility',
     ];
 
     protected function casts(): array
@@ -44,8 +49,13 @@ class Pwa extends Model
         return [
             'status' => PwaStatus::class,
             'screenshots' => 'array',
+            'compatibility' => 'array',
             'is_published' => 'boolean',
+            'is_verified' => 'boolean',
+            'price' => 'float',
             'install_count' => 'integer',
+            'views_count' => 'integer',
+            'clicks_count' => 'integer',
             'rating_average' => 'float',
             'review_count' => 'integer',
             'reviewed_at' => 'datetime',
@@ -125,6 +135,16 @@ class Pwa extends Model
     public function moderationLogs(): HasMany
     {
         return $this->hasMany(ModerationLog::class);
+    }
+
+    public function favorites(): HasMany
+    {
+        return $this->hasMany(Favorite::class);
+    }
+
+    public function analyticsEvents(): HasMany
+    {
+        return $this->hasMany(AnalyticsEvent::class);
     }
 
     public function scopePublished(Builder $query): Builder
